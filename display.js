@@ -1,0 +1,2 @@
+import {db,ref,onValue,$} from './common.js';
+let timer;onValue(ref(db,'live'),s=>{const p=s.val();if(!p)return;$('welcome').classList.add('hidden');$('guest').classList.remove('hidden');$('name').textContent=p.name||'';$('dealer').textContent=p.dealerName||'';$('table').textContent=p.table||'';clearTimeout(timer);timer=setTimeout(()=>{$('guest').classList.add('hidden');$('welcome').classList.remove('hidden')},15000)},e=>{$('welcome').querySelector('p').textContent='Gagal memuat display: '+e.message});
